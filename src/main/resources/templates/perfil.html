@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Perfil</title>
+</head>
+<body>
+    <h1>Editar Mi Perfil</h1>
+
+    <!-- Muestra un mensaje de error si existe -->
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Muestra un mensaje de éxito si existe -->
+    <div th:if="${success}" style="color: green;">
+        <p th:text="${success}"></p>
+    </div>
+
+    <form th:action="@{/perfil/actualizar}" method="post">
+        <h3>Datos Personales (No editables)</h3>
+        <p><strong>Nombre:</strong> <span th:text="${usuario.nombre + ' ' + usuario.apellido}"></span></p>
+        <p><strong>Cédula:</strong> <span th:text="${usuario.cedula}"></span></p>
+        
+        <hr/>
+
+        <h3>Datos Editables</h3>
+        <div>
+            <label for="nuevoCorreo">Correo Electrónico:</label>
+            <!-- Usamos th:value para pre-rellenar el campo -->
+            <input type="email" id="nuevoCorreo" name="nuevoCorreo" th:value="${usuario.correo}" required />
+        </div>
+        <div>
+            <label for="nuevoCelular">Celular:</label>
+            <input type="text" id="nuevoCelular" name="nuevoCelular" th:value="${usuario.celular}" required />
+        </div>
+        <div>
+            <label for="nuevaContrasena">Nueva Contraseña:</label>
+            <input type="password" id="nuevaContrasena" name="nuevaContrasena" placeholder="Dejar en blanco para no cambiar" />
+        </div>
+        <div>
+            <button type="submit">Guardar Cambios</button>
+        </div>
+    </form>
+    <br/>
+    <a th:href="@{/home}">Volver al inicio</a>
+</body>
+</html>

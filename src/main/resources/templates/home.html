@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Página de Inicio</title>
+</head>
+<body>
+    <h1>¡Bienvenido, <span th:text="${usuario.nombre}"></span>!</h1>
+    
+    <h2>Tus Datos</h2>
+    <ul>
+        <li><strong>Nombre Completo:</strong> <span th:text="${usuario.nombre + ' ' + usuario.apellido}"></span></li>
+        <li><strong>Cédula:</strong> <span th:text="${usuario.cedula}"></span></li>
+        <li><strong>Correo:</strong> <span th:text="${usuario.correo}"></span></li>
+        <li><strong>Celular:</strong> <span th:text="${usuario.celular}"></span></li>
+    </ul>
+
+    <a th:href="@{/perfil}">Editar mi perfil</a>
+    <br/><br/>
+    
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar Sesión</button>
+    </form>
+</body>
+</html>

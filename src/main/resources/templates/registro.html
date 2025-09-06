@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+</head>
+<body>
+    <h1>Crear una Cuenta</h1>
+
+    <!-- Muestra un mensaje de error si existe -->
+    <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Muestra un mensaje de éxito si existe -->
+    <div th:if="${success}" style="color: green;">
+        <p th:text="${success}"></p>
+    </div>
+
+    <form th:action="@{/registro}" th:object="${usuario}" method="post">
+        <div>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" th:field="*{nombre}" required />
+        </div>
+        <div>
+            <label for="apellido">Apellido:</label>
+            <input type="text" id="apellido" th:field="*{apellido}" required />
+        </div>
+        <div>
+            <label for="cedula">Cédula:</label>
+            <input type="text" id="cedula" th:field="*{cedula}" required />
+        </div>
+        <div>
+            <label for="celular">Celular:</label>
+            <input type="text" id="celular" th:field="*{celular}" required />
+        </div>
+        <div>
+            <label for="correo">Correo Electrónico:</label>
+            <input type="email" id="correo" th:field="*{correo}" required />
+        </div>
+        <div>
+            <label for="contrasena">Contraseña (mínimo 8 caracteres):</label>
+            <input type="password" id="contrasena" th:field="*{contrasena}" required />
+        </div>
+        <div>
+            <button type="submit">Registrar</button>
+        </div>
+    </form>
+    <br/>
+    <a th:href="@{/login}">¿Ya tienes una cuenta? Inicia sesión</a>
+</body>
+</html>
